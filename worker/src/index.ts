@@ -39,13 +39,13 @@ export default {
         if (p === "/" || p === "") return text("PS-Wiki API v1");
         if (p === "/openapi.json")  return json(env.OPENAPI_JSON ?? DEFAULT_OPENAPI, 200);
 
-        if (p === "/v1/terms")      return listTerms(u, env);
+        if (p === "/v1/terms")      return await listTerms(u, env);
         if (p.startsWith("/v1/terms/")) {
           const id = decodeURIComponent(p.split("/").pop() || "");
-          return getTerm(id, env);
+          return await getTerm(id, env);
         }
-        if (p === "/v1/tags")       return listTags(env);
-        if (p === "/v1/changes")    return changes(u, env);
+        if (p === "/v1/tags")       return await listTags(env);
+        if (p === "/v1/changes")    return await changes(u, env);
 
         return json({ error: "not_found" }, 404);
       } catch (e: unknown) {
