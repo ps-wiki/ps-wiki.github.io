@@ -28,9 +28,7 @@ npx wrangler deploy --config wrangler.toml --dry-run
 npx wrangler deploy --config wrangler-mcp.toml --dry-run
 ```
 
-The root Worker tests are intentionally scoped to `tests/`; the nested
-`worker/pswiki-api/` directory is an unrelated starter template and is not the
-deployed API.
+Worker tests are scoped to `tests/`.
 
 ## Configuration
 
